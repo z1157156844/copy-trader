@@ -72,12 +72,12 @@
 
   <!-- ======================= row C: dashboard ====================== -->
   <rect class="box" x="400" y="368" width="480" height="64" rx="9"/>
-  <text class="h"   x="414" y="392">Local dashboard · 127.0.0.1:8550</text>
+  <text class="h"   x="414" y="392">Dashboard · real-time · read-only view</text>
   <text class="t"   x="414" y="414">HTTP API + SSE · tab title = PnL | margin · 8 tabs</text>
 
-  <text class="note" x="20" y="452">Everything runs on your machine.</text>
-  <text class="note" x="20" y="470">Outbound traffic = only the exchange endpoints you configure. No telemetry, no cloud sync.</text>
-  <text class="note" x="20" y="494">API keys stay in data/secrets.json (git-ignored, masked in the UI, redacted in logs).</text>
+  <text class="note" x="20" y="452">One operator, one engine, every account under its own risk gate.</text>
+  <text class="note" x="20" y="470">Outbound traffic = only the configured exchange endpoints. No telemetry, no cloud sync.</text>
+  <text class="note" x="20" y="494">API keys live in a separate secrets file: never in git, masked in the UI, redacted in logs.</text>
 
   <!-- ======================= flows ================================ -->
   <path class="flow" d="M 200 65  L 238 120"/>
