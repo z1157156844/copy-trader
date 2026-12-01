@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="copy-trader architecture diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8593b0"/>
+    </marker>
+    <style>
+      .bg { fill: #0e1320; }
+      .box { fill: #161d2e; stroke: #2a3550; stroke-width: 1.2; }
+      .accent { fill: #182338; stroke: #3d5480; stroke-width: 1.4; }
+      .h { fill: #e6ecf7; font-family: "Segoe UI", system-ui, sans-serif; font-size: 13.5px; font-weight: 600; }
+      .t { fill: #9fb1d0; font-family: Consolas, "SF Mono", monospace; font-size: 11px; }
+      .cap { fill: #7d8aa8; font-family: "Segoe UI", system-ui, sans-serif; font-size: 10.5px; letter-spacing: .08em; }
+      .flow { stroke: #8593b0; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+      .note { fill: #8e9cb8; font-family: "Segoe UI", system-ui, sans-serif; font-size: 11.5px; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="540" rx="14"/>
+
+  <!-- ======================= row A: pipeline ======================= -->
+  <text class="cap" x="20" y="30">① LEAD DATA SOURCES</text>
+  <text class="cap" x="240" y="30">② NORMALISE</text>
+  <text class="cap" x="440" y="30">③ TARGET</text>
+  <text class="cap" x="640" y="30">④ RISK GATES</text>
+
+  <g>
+    <rect class="box" x="20"  y="48"  width="180" height="34" rx="8"/>
+    <text class="h"   x="34"  y="70">OKX · public positions</text>
+    <rect class="box" x="20"  y="88"  width="180" height="34" rx="8"/>
+    <text class="h"   x="34"  y="110">Binance · public / cookie</text>
+    <rect class="box" x="20"  y="128" width="180" height="34" rx="8"/>
+    <text class="h"   x="34"  y="150">Gate · web + cookie</text>
+    <rect class="box" x="20"  y="168" width="180" height="34" rx="8"/>
+    <text class="h"   x="34"  y="190">My own account</text>
+  </g>
+
+  <rect class="accent" x="240" y="100" width="160" height="90" rx="9"/>
+  <text class="h"     x="254" y="124">Lead position book</text>
+  <text class="t"     x="254" y="146">snapshot diff / fills</text>
+  <text class="t"     x="254" y="164">1000PEPE → PEPE</text>
+  <text class="t"     x="254" y="180">ctVal · quanto_multiplier</text>
+
+  <rect class="accent" x="440" y="100" width="160" height="90" rx="9"/>
+  <text class="h"     x="454" y="124">desired_target()</text>
+  <text class="t"     x="454" y="146">open  → lead × k</text>
+  <text class="t"     x="454" y="164">add   → mine + Δ×k</text>
+  <text class="t"     x="454" y="180">reduce→ mine × after/before</text>
+
+  <rect class="accent" x="640" y="100" width="240" height="90" rx="9"/>
+  <text class="h"     x="654" y="124">clamp → caps → margin</text>
+  <text class="t"     x="654" y="146">mine ∈ [0, lead × k]</text>
+  <text class="t"     x="654" y="164">min lot / max notional</text>
+  <text class="t"     x="654" y="180">signal age · cooldown</text>
+
+  <text class="note"  x="440" y="214">per-lead state: start · close_only · listen · stop</text>
+
+  <!-- ======================= row B: execution ====================== -->
+  <rect class="accent" x="640" y="244" width="240" height="72" rx="9"/>
+  <text class="h"     x="654" y="268">Serial executor (FIFO / account)</text>
+  <text class="t"     x="654" y="290">same symbol waits for the first fill</text>
+  <text class="t"     x="654" y="306">unknown result → halt new entries</text>
+
+  <rect class="box" x="400" y="244" width="180" height="72" rx="9"/>
+  <text class="h"   x="414" y="268">Venues</text>
+  <text class="t"   x="414" y="290">Binance · OKX · Gate</text>
+  <text class="t"   x="414" y="306">Paper (dry-run default)</text>
+
+  <rect class="accent" x="140" y="244" width="200" height="72" rx="9"/>
+  <text class="h"     x="154" y="268">SQLite ledger</text>
+  <text class="t"     x="154" y="290">fills · positions · latency</text>
+  <text class="t"     x="154" y="306">op log · equity · dedupe</text>
+
+  <!-- ======================= row C: dashboard ====================== -->
+  <rect class="box" x="400" y="368" width="480" height="64" rx="9"/>
+  <text class="h"   x="414" y="392">Local dashboard · 127.0.0.1:8550</text>
+  <text class="t"   x="414" y="414">HTTP API + SSE · tab title = PnL | margin · 8 tabs</text>
+
+  <text class="note" x="20" y="452">Everything runs on your machine.</text>
+  <text class="note" x="20" y="470">Outbound traffic = only the exchange endpoints you configure. No telemetry, no cloud sync.</text>
+  <text class="note" x="20" y="494">API keys stay in data/secrets.json (git-ignored, masked in the UI, redacted in logs).</text>
+
+  <!-- ======================= flows ================================ -->
+  <path class="flow" d="M 200 65  L 238 120"/>
+  <path class="flow" d="M 200 105 L 238 135"/>
+  <path class="flow" d="M 200 145 L 238 158"/>
+  <path class="flow" d="M 200 185 L 238 172"/>
+  <path class="flow" d="M 400 145 L 438 145"/>
+  <path class="flow" d="M 600 145 L 638 145"/>
+  <path class="flow" d="M 760 190 L 760 242"/>
+  <path class="flow" d="M 640 280 L 582 280"/>
+  <path class="flow" d="M 400 288 L 342 288"/>
+  <path class="flow" d="M 170 316 L 170 366 L 396 400"/>
+</svg>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>copy-trader social preview</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 18% 8%, #1b2540 0%, #0e1320 45%, #0b0f19 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  .title {
+    color: #e6ecf7; font-size: 30px; font-weight: 700; letter-spacing: .01em;
+    margin-bottom: 4px; display: flex; align-items: baseline; gap: 12px;
+  }
+  .title small { color: #5f7ba6; font-size: 15px; font-weight: 500; letter-spacing: .06em; }
+  .sub { color: #8d9cbb; font-size: 15px; margin-bottom: 18px; }
+  .sub code { color: #9fb1d0; background: #161d2e; border: 1px solid #2a3550; border-radius: 4px; padding: 1px 6px; font-size: 13px; }
+  img { width: 900px; height: 506px; display: block; }
+  .row { display: flex; gap: 10px; margin-top: 16px; }
+  .chip {
+    color: #9fb1d0; font-size: 12.5px; border: 1px solid #2a3550; background: #131a29;
+    border-radius: 999px; padding: 4px 12px; letter-spacing: .03em;
+  }
+  .chip b { color: #cfe0ff; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="title">Copy Trader <small>LOCAL-FIRST COPY TRADING</small></div>
+  <div class="sub">多交易所跟单 · 多账户 · 目标仓位模型 · <code>127.0.0.1</code> 本地部署，密钥不出机器</div>
+  <img src="architecture.svg" alt="architecture">
+  <div class="row">
+    <span class="chip"><b>179</b> tests</span>
+    <span class="chip"><b>3</b> venues · Binance / OKX / Gate</span>
+    <span class="chip"><b>9</b> lead sources</span>
+    <span class="chip">only dep: <b>requests</b></span>
+    <span class="chip">AGPL-3.0</span>
+  </div>
+</body>
+</html>

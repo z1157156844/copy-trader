@@ -1,0 +1,17 @@
+# 本仓库只放服务介绍与截图，不放任何代码/配置/密钥
+*.py
+*.pyc
+*.json
+*.db
+*.zip
+*.log
+.env
+secrets.json
+gate_cookie.txt
+data/
+
+# 压图时的临时文件
+*.bak
+*.tmp
+Thumbs.db
+.DS_Store
