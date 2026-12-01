@@ -94,15 +94,29 @@
 
 订阅后你会拿到一个只读面板地址，电脑和手机浏览器都能开，实时推送，不用装任何东西。
 
-| 总览 | 持仓 |
-|---|---|
-| ![总览](assets/screenshots/01-panel.png) | ![持仓](assets/screenshots/02-positions.png) |
+**总览** —— 每个账户的权益、未实现盈亏，每个跟单员的运行状态、事件数与延迟
 
-| 台账（含真实成交对账与延迟统计） | 跟单历史 |
-|---|---|
-| ![台账](assets/screenshots/04-ledger.png) | ![历史](assets/screenshots/05-history.png) |
+![总览](assets/screenshots/01-panel.png)
+
+**持仓** —— 每个账户每个合约的仓位、均价、杠杆、浮动盈亏
+
+![持仓](assets/screenshots/02-positions.png)
+
+**台账** —— 带单员账本 / 我的账本 / 从交易所拉回的真实成交对账 / 延迟统计
+
+![台账](assets/screenshots/04-ledger.png)
+
+**跟单历史** —— 每一笔的品种、方向、动作、数量、价格、时间、延迟、是否模拟
+
+![跟单历史](assets/screenshots/05-history.png)
+
+**跟单员** —— 每个信号源的参数、绑定关系、状态与动作按钮
 
 ![跟单员](assets/screenshots/03-leads.png)
+
+**手机端** —— 同一个地址，浏览器直接开，当遥控器用
+
+<img src="assets/screenshots/06-mobile.png" width="320" alt="手机端">
 
 > 上面这些图是**真实运行**时的面板截图，不是设计稿。API Key 在界面上本身只显示前后各 4 位，没有查看明文的入口。
 
