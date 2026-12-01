@@ -95,7 +95,11 @@ to display one in full.
 | | |
 |---|---|
 | Telegram | [@KHZB12233](https://t.me/KHZB12233) |
-| E-mail | [1157156844@qq.com](mailto:1157156844@qq.com) |
+| QQ group | **675535596** (Copy-trader) |
+
+<img src="assets/qq-group.png" width="240" alt="QQ group 675535596">
+
+**Never paste an API key into a group chat** — it is never needed, not even to me.
 
 ## Disclaimer
 
